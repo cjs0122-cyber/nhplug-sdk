@@ -43,11 +43,12 @@ Homepage = "https://www.nhplug.com"
 Documentation = "https://www.nhplug.com/llms.txt"
 Repository = "https://github.com/PLUG-OpenAPI/nhplug-sdk"
 
-# 배포 대상은 공용 클라이언트(nhplug)와 종목마스터 파서(nhplug.instruments).
+# 배포 대상은 공용 클라이언트(nhplug)와 종목마스터 파서(nhplug.instruments),
+# 그리고 이 포크에서 추가한 조회 전용 래퍼(nhquery).
 # snippets/ examples/ pipeline/ guides/ docs/ 는 저장소 참고용이라 포함하지 않는다.
 # (이 설정이 없으면 flat-layout 자동탐색이 최상위 폴더를 전부 패키지로 인식해 설치가 실패한다)
 [tool.setuptools]
-packages = ["nhplug", "nhplug.instruments"]
+packages = ["nhplug", "nhplug.instruments", "nhquery"]
 
 # ⚠️ 저장소의 instruments/ 를 옮기지 않고 설치 시에만 nhplug.instruments 로 매핑한다.
 #    헤더(.h) 의 GitHub 링크가 포털에 게시돼 있어 경로를 바꾸면 전부 깨지기 때문이다.
@@ -61,3 +62,5 @@ packages = ["nhplug", "nhplug.instruments"]
 [tool.setuptools.package-data]
 "nhplug" = ["py.typed"]
 "nhplug.instruments" = ["headers/*.h"]
+# nhquery(조회 전용 래퍼, 이 포크에서 추가)는 명세 사본을 읽어 입력 검사·타입 정리를 한다.
+"nhquery" = ["specs/*.openapi.json"]
